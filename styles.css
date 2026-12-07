@@ -1,0 +1,1436 @@
+:root {
+  --dark-slate-blue: hsl(229, 25%, 31%);
+  --light-slate-blue: #50637b;
+  --very-light-slate-blue: #7f8499;
+  --dark-red: hsl(347, 75%, 35%);
+  --light-red: hsl(349, 71%, 52%);
+  --dark-blue: hsl(229, 64%, 46%);
+  --light-blue: hsl(230, 89%, 62%);
+  --dark-yellow: hsl(28, 76%, 44%);
+  --light-yellow: hsl(39, 89%, 49%);
+  --transparent-black: rgba(0, 0, 0, 0.10);
+  
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+   overflow-x: hidden;
+}
+
+body {
+  height: 100vh;
+  width: 100%;
+
+  background: radial-gradient(circle at 50% 10%, hsl(214, 47%, 23%), hsl(237, 48%, 15%));
+  
+  font-family: "Barlow Semi Condensed", sans-serif;
+}
+
+
+/************  HEADER  ************/
+#header {
+  margin: 1rem 1.5rem;
+  padding: 0.8rem;
+  
+  border: 3px solid var(--light-slate-blue);
+  border-radius: 0.5rem;
+  
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#game-title {
+  color: white;
+  width: 5.5rem;
+  height: auto;
+}
+
+.scores-container {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.score-card {
+  width: 4rem;
+  height: 4rem;
+  
+  background-color: white;
+  color: var(--dark-slate-blue);
+  border-radius: 0.2rem;
+  
+  font-size: 1.5rem;
+  font-weight: 600;
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.score-card h2 {
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  color: var(--dark-blue);
+}
+
+
+/********* MAIN CONTENT ***********/
+.options-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  
+  margin: calc(25% + 5vh) auto 0;
+  
+  transition: all 0.3s ease;
+}
+
+.options-container.hide {
+  transform: scale(0.95);
+  opacity: 0;
+}
+
+.option {
+  position: relative;
+  z-index: 2;
+  
+  transition: transform 0.3s linear;
+}
+
+.option:active {
+ transform: scale(0.95);
+}
+
+.btn {
+  width: 5.5rem;
+  height: 5.5rem;
+  
+  border-radius: 50%;
+  border: none;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn svg {
+  width: 2.7rem;
+  height: 2.7rem;
+}
+
+.rock-btn {
+  box-shadow: inset 0 0.3rem 0 var(--transparent-black), 0 0 0 0.8rem var(--light-red), 0 0.3rem 0 0.8rem var(--dark-red);
+  top: 8rem;
+  left: 5.5rem;
+}
+
+.rock-btn svg {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.paper-btn {
+  box-shadow: inset 0 0.3rem 0 var(--transparent-black), 0 0 0 0.8rem var(--light-blue), 0 0.3rem 0 0.8rem var(--dark-blue);
+  left: -5rem;
+}
+
+.scissors-btn {
+  box-shadow: inset 0 0.3rem 0 var(--transparent-black), 0 0 0 0.8rem var(--light-yellow), 0 0.3rem 0 0.8rem var(--dark-yellow);
+  right: 0.8rem;
+}
+
+#triangle {
+  position: absolute;
+  top: 2rem;
+  
+  z-index: 0;
+  
+  width: 11rem;
+  height: auto;
+}
+
+#triangle svg {
+  color: var(--dark-slate-blue);
+}
+
+
+/********* RESULTS ***********/
+.results-section {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.5rem;
+  padding: 6rem 0 0;
+}
+
+.choice-btns-container {
+  position: relative;
+  right: -.2rem;
+  display: flex;
+  gap: 4rem;
+}
+
+.choice-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.choice-block p, #result-msg {
+  transform: translateY(1rem);
+  opacity: 0;
+  transition: all 0.7s ease;
+}
+
+.choice-block p.show, #result-msg.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.choice-wrapper.winner {
+  position: relative;
+}
+
+.choice-wrapper.winner::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  content: "";
+  
+  width: 9.2rem;
+  height: 9.2rem;
+  border-radius: 50%;
+
+  background-color: rgba(255, 255, 255, 0.08);
+  
+  box-shadow: 0 0 0 1.5rem rgba(255, 255, 255, 0.03), 0 0 0 3.2rem rgba(255, 255, 255, 0.025);
+  
+  transform: translate(-50%, -50%);
+  animation: winner-pulse 2s ease-in-out infinite;
+}
+
+@keyframes winner-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 0.8;
+  }
+}
+
+#player-choice-wrapper {
+  transform: translateX(-80vw);
+  transition: all 0.7s ease-out;
+}
+
+#computer-choice-wrapper {
+  transform: translateX(80vw);
+  transition: all 0.7s ease-out;
+}
+
+#player-choice-wrapper.show,
+#computer-choice-wrapper.show {
+  transform: translateX(0vw);
+  opacity: 1;
+}
+
+#player-choice, #computer-choice {
+  position: static;
+}
+
+#result-msg {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: white;
+}
+
+
+/******** WINNER CONTENT ********/
+.winner-container {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  
+  margin: 9rem auto 0;
+  opacity: 0;
+
+  transform: translateY(4rem);
+  transition: all 0.8s ease;
+}
+
+.winner-container.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#winner-msg {
+  font-size: 2.8rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  
+  color: white;
+}
+
+#reset-btn {
+  display: inline-block;
+  color: var(--dark-slate-blue);
+  background-color: white;
+  
+  border: none;
+  border-radius: 0.5rem;
+  
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  
+  padding: 0.9rem 4rem;
+  transition: transform 0.3s ease;
+}
+
+#reset-btn:active {
+  transform: translateY(0.1rem) scale(0.97);
+}
+
+
+/******** RULES ********/
+.rules-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  
+  height: 100%;
+  width: 100%;
+  
+  background-color: white;
+  
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--dark-slate-blue);
+  
+  transform: translate(100%, 100%);
+  transition: all 0.3s ease;
+ }
+
+ .rules-container.show {
+   transform: translate(0%, 0%);
+  }
+
+  #rules {
+    width: 80vw;
+  }
+
+#close-btn {
+  display: inline-block;
+  background-color: white;
+  color: var(--dark-slate-blue);
+  border: none;
+  border-radius: 0.2rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.6rem;
+  transition: all 0.3s ease-in-out;
+}
+
+#close-btn:active {
+  transform: scale(0.8);
+}
+
+#rules-btn {
+  display: block;
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.55rem 2rem;
+  
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  background-color: transparent;
+  color: white;
+  
+  border: 2px solid var(--very-light-slate-blue);
+  border-radius: 0.5rem;
+  
+  transition: all 0.3s ease;
+}
+
+#rules-btn:active {
+  transform: translateX(-50%) translateY(0.1rem) scale(0.98);
+}
+
+
+
+/******** MEDIA QUERIES *********/
+@media screen and (min-width: 410px) {
+  /********  HEADER ********/
+  #header {
+    margin: 1.2rem 1.7rem;
+    padding: 1rem;
+  
+    border-width: 3px;
+    border-radius: 0.5rem;
+  }
+
+  #game-title {
+    width: 7rem;
+  }
+
+  .scores-container {
+    gap: 0.8rem;
+  }
+
+  .score-card {
+    width: 4.5rem;
+    height: 4.5rem;
+  
+    border-radius: 0.2rem;
+  
+    font-size: 1.7rem;
+  }
+
+  .score-card h2 {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+  
+  
+/********* MAIN CONTENT ***********/
+  .options-container {
+    margin: calc(25% + 5vh) auto 0;
+  }
+
+  .btn {
+    width: 7rem;
+    height: 7rem;
+  }
+  
+  .btn svg {
+    width: 3.7rem;
+    height: 3.7rem;
+  }
+  
+  .rock-btn svg {
+    width: 3.3rem;
+    height: 3.3rem;
+  }
+  
+  #triangle {
+    top: 2rem;
+  
+    width: 14rem;
+    height: auto;
+  }
+  
+  #triangle>svg>path {
+    stroke-width: 23;
+  }
+  
+  .rock-btn {
+    box-shadow: inset 0 0.4rem 0 var(--transparent-black), 0 0 0 0.9rem var(--light-red), 0 0.3rem 0 0.95rem var(--dark-red);
+    top: 9.2rem;
+    left: 7rem;
+  }
+  
+  .paper-btn {
+    box-shadow: inset 0 0.4rem 0 var(--transparent-black), 0 0 0 0.9rem var(--light-blue), 0 0.3rem 0 0.95rem var(--dark-blue);
+    top: -1rem;
+    left: -6rem;
+  }
+  
+  .scissors-btn {
+    box-shadow: inset 0 0.4rem 0 var(--transparent-black), 0 0 0 0.9rem var(--light-yellow), 0 0.3rem 0 0.95rem var(--dark-yellow);
+    top: -1rem;
+    right: 0.8rem;
+  }
+
+
+/********* RESULTS ***********/
+  .results-section {
+    gap: 4rem;
+    padding: 8rem 0 0;
+  }
+  
+  .choice-btns-container {
+    right: -.6rem;
+    gap: 5rem;
+  }
+  
+  .choice-block {
+    gap: 3rem;
+  
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+  }
+  
+  .choice-block p, #result-msg {
+    transform: translateY(1.5rem);
+  }
+  
+  .choice-wrapper.winner::before {
+    width: 11rem;
+    height: 11rem;
+  
+  box-shadow: 0 0 0 1.8rem rgba(255, 255, 255, 0.03), 0 0 0 3.5rem rgba(255, 255, 255, 0.025);
+  }
+  
+  #result-msg {
+    font-size: 1.6rem;
+    letter-spacing: 0.5px;
+  }
+  
+/******** WINNER CONTENT ********/
+ .winner-container {
+    gap: 1.2rem;
+  
+    margin: 12rem auto 0;
+
+    transform: translateY(7rem);
+  }
+  
+  #winner-msg {
+    font-size: 3.4rem;
+    letter-spacing: 0.8px;
+  }
+  
+  #reset-btn {
+    border-radius: 0.5rem;
+  
+    font-size: 0.95rem;
+    letter-spacing: 1.8px;
+  
+    padding: 1.1rem 4.8rem;
+  }
+  
+  #reset-btn:active {
+    transform: translateY(0.2rem) scale(0.97);
+  }
+  
+  /******** RULES ********/
+  .rules-container {
+    font-size: 1.9rem;
+  }
+  
+  #close-btn {
+    border-radius: 0.2rem;
+    width: 2.8rem;
+    height: 2.8rem;
+    padding: 0.6rem;
+  }
+  
+  #rules-btn {
+    bottom: 4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.72rem 2.5rem;
+  
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    border-width: 2px;
+    border-radius: 0.6rem;
+  }
+
+}
+
+@media screen and (min-width: 510px) {
+  /******** HEADER ********/
+  #header {
+    margin: 1.5rem 2rem;
+    padding: 1.1rem;
+    
+    border-width: 4px;
+    border-radius: 0.6rem;
+  }
+  
+  #game-title {
+    width: 9rem;
+  }
+  
+  .scores-container {
+    gap: 0.9rem;
+  }
+  
+  .score-card {
+    width: 5.5rem;
+    height: 5.5rem;
+    
+    border-radius: 0.2rem;
+    
+    font-size: 2.5rem;
+  }
+  
+  .score-card h2 {
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+  
+  
+  /********* MAIN CONTENT ***********/
+  .options-container {
+    margin: calc(25% + 7vh) auto 0;
+  }
+  
+  .btn {
+    width: 8.5rem;
+    height: 8.5rem;
+  }
+  
+  .btn svg {
+    width: 4.2rem;
+    height: 4.2rem;
+  }
+  
+  .rock-btn svg {
+    width: 3.7rem;
+    height: 3.7rem;
+  }
+  
+   #triangle {
+    top: 2rem;
+  
+    width: 16rem;
+    height: auto;
+  }
+  
+  #triangle>svg>path {
+    stroke-width: 24;
+  }
+  
+  .rock-btn {
+    box-shadow: inset 0 0.45rem 0 var(--transparent-black), 0 0 0 1.1rem var(--light-red), 0 0.3rem 0 1.2rem var(--dark-red);
+    top: 10rem;
+    left: 8.5rem;
+  }
+  
+  .paper-btn {
+    box-shadow: inset 0 0.45rem 0 var(--transparent-black), 0 0 0 1.1rem var(--light-blue), 0 0.3rem 0 1.2rem var(--dark-blue);
+    top: -2rem;
+    left: -7.5rem;
+  }
+  
+  .scissors-btn {
+    box-shadow: inset 0 0.45rem 0 var(--transparent-black), 0 0 0 1.1rem var(--light-yellow), 0 0.3rem 0 1.2rem var(--dark-yellow);
+    top: -2rem;
+    right: 0.8rem;
+  }
+
+  /********* RESULTS ***********/
+  .results-section {
+    gap: 4.5rem;
+    padding: 9.5rem 0 0;
+  }
+  
+  .choice-btns-container {
+    right: -.6rem;
+    gap: 7rem;
+  }
+  
+  .choice-block {
+    gap: 4rem;
+  
+    font-size: 1.35rem;
+    letter-spacing: 1.5px;
+  }
+  
+  .choice-block p, #result-msg {
+    transform: translateY(2rem);
+  }
+  
+  .choice-wrapper.winner::before {
+    width: 14rem;
+    height: 14rem;
+  
+  box-shadow: 0 0 0 2.1rem rgba(255, 255, 255, 0.03), 0 0 0 4.2rem rgba(255, 255, 255, 0.025);
+  }
+  
+  #result-msg {
+    font-size: 2rem;
+    letter-spacing: 0.5px;
+  }
+  
+  
+  /******** WINNER CONTENT ********/
+  .winner-container {
+    gap: 1.2rem;
+  
+    margin: 14rem auto 0;
+  
+    transform: translateY(7.5rem);
+  }
+
+  #winner-msg {
+    font-size: 4.5rem;
+    letter-spacing: 0.8px;
+  }
+
+  #reset-btn {
+    border-radius: 0.6rem;
+  
+    font-size: 1.2rem;
+    letter-spacing: 1.9px;
+  
+    padding: 1.4rem 6.2rem;
+  }
+
+  #reset-btn:active {
+    transform: translateY(0.3rem) scale(0.97);
+  }
+  
+  /******** RULES ********/
+  .rules-container {
+    font-size: 2.8rem;
+  }
+  
+  #close-btn {
+    border-radius: 0.2rem;
+    width: 3.1rem;
+    height: 3.1rem;
+    padding: 0.6rem;
+  }
+  
+  #rules-btn {
+    bottom: 6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.85rem 3rem;
+  
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    border-width: 2px;
+    border-radius: 0.7rem;
+  }
+
+}
+
+@media screen and (min-width: 650px) {
+    /******** HEADER ********/
+  #header {
+    margin: 2rem 2.5rem;
+    padding: 1.7rem;
+    
+    border-width: 4.5px;
+    border-radius: 0.7rem;
+  }
+  
+  #game-title {
+    width: 11rem;
+  }
+  
+  .scores-container {
+    gap: 1rem;
+  }
+  
+  .score-card {
+    width: 6.5rem;
+    height: 6.5rem;
+    
+    border-radius: 0.3rem;
+    
+    font-size: 3rem;
+  }
+  
+  .score-card h2 {
+    font-size: 1.2rem;
+    letter-spacing: 1.2px;
+  }
+  
+    /********* MAIN CONTENT ***********/
+  .options-container {
+    margin: calc(25% + 8vh) auto 0;
+  }
+  
+  .btn {
+    width: 10rem;
+    height: 10rem;
+  }
+  
+  .btn svg {
+    width: 5.2rem;
+    height: 5.2rem;
+  }
+  
+  .rock-btn svg {
+    width: 4.7rem;
+    height: 4.7rem;
+  }
+  
+   #triangle {
+    top: 2rem;
+  
+    width: 20rem;
+    height: auto;
+
+   }
+  
+  #triangle>svg>path {
+    stroke-width: 24;
+  }
+  
+  .rock-btn {
+    box-shadow: inset 0 0.6rem 0 var(--transparent-black), 0 0 0 1.4rem var(--light-red), 0 0.4rem 0 1.5rem var(--dark-red);
+    top: 12rem;
+    left: 9.7rem;
+  }
+  
+  .paper-btn {
+    box-shadow: inset 0 0.6rem 0 var(--transparent-black), 0 0 0 1.4rem var(--light-blue), 0 0.4rem 0 1.5rem var(--dark-blue);
+    top: -3rem;
+    left: -9rem;
+  }
+  
+  .scissors-btn {
+    box-shadow: inset 0 0.6rem 0 var(--transparent-black), 0 0 0 1.4rem var(--light-yellow), 0 0.4rem 0 1.5rem var(--dark-yellow);
+    top: -3rem;
+    right: 0.8rem;
+  }
+
+    /********* RESULTS ***********/
+  .results-section {
+    gap: 5rem;
+    padding: 13rem 0 0;
+  }
+  
+  .choice-btns-container {
+    right: -1rem;
+    gap: 7rem;
+  }
+  
+  .choice-block {
+    gap: 4.5rem;
+  
+    font-size: 1.8rem;
+    letter-spacing: 1.5px;
+  }
+  
+  .choice-block p, #result-msg {
+    transform: translateY(2.5rem);
+  }
+  
+  .choice-wrapper.winner::before {
+    width: 16.5rem;
+    height: 16.5rem;
+  
+  box-shadow: 0 0 0 2.7rem rgba(255, 255, 255, 0.03), 0 0 0 5rem rgba(255, 255, 255, 0.025);
+  }
+  
+  #result-msg {
+    font-size: 2.6rem;
+    letter-spacing: 0.5px;
+  }
+  
+  /******** WINNER CONTENT ********/
+  .winner-container {
+    gap: 1.5rem;
+  
+    margin: 17rem auto 0;
+  
+    transform: translateY(8rem);
+  }
+
+  #winner-msg {
+    font-size: 5.8rem;
+    letter-spacing: 0.8px;
+  }
+
+  #reset-btn {
+    border-radius: 0.7rem;
+  
+    font-size: 1.5rem;
+    letter-spacing: 2.2px;
+  
+    padding: 1.7rem 7.4rem;
+  }
+
+  #reset-btn:active {
+    transform: translateY(0.4rem) scale(0.97);
+  }
+  
+    /******** RULES ********/
+  .rules-container {
+    font-size: 3.5rem;
+  }
+  
+  #close-btn {
+    border-radius: 0.2rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0.6rem;
+  }
+  
+  #rules-btn {
+    bottom: 8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1.1rem 3.9rem;
+  
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    border-width: 2.7px;
+    border-radius: 0.9rem;
+  }
+}
+
+@media screen and (min-width: 790px) {
+    /******** HEADER ********/
+  #header {
+    margin: 2.5rem 3rem;
+    padding: 2rem;
+    
+    border-width: 5px;
+    border-radius: 0.9rem;
+  }
+  
+  #game-title {
+    width: 13.2rem;
+  }
+  
+  .scores-container {
+    gap: 1.1rem;
+  }
+  
+  .score-card {
+    width: 8rem;
+    height: 8rem;
+    
+    border-radius: 0.3rem;
+    
+    font-size: 3.6rem;
+  }
+  
+  .score-card h2 {
+    font-size: 1.5rem;
+    letter-spacing: 1.2px;
+  }
+  
+  /********* MAIN CONTENT ***********/
+  .options-container {
+    margin: calc(25% + 8vh) auto 0;
+  }
+  
+  .btn {
+    width: 12.6rem;
+    height: 12.6rem;
+  }
+  
+  .btn svg {
+    width: 6.4rem;
+    height: 6.4rem;
+  }
+  
+  .rock-btn svg {
+    width: 5.7rem;
+    height: 5.7rem;
+  }
+  
+   #triangle {
+    top: 2rem;
+  
+    width: 24.5rem;
+    height: auto;
+   }
+  
+  #triangle>svg>path {
+    stroke-width: 24;
+  }
+  
+  .rock-btn {
+    box-shadow: inset 0 0.74rem 0 var(--transparent-black), 0 0 0 1.7rem var(--light-red), 0 0.6rem 0 1.7rem var(--dark-red);
+    top: 14.5rem;
+    left: 12.5rem;
+  }
+  
+  .paper-btn {
+    box-shadow: inset 0 0.74rem 0 var(--transparent-black), 0 0 0 1.7rem var(--light-blue), 0 0.6rem 0 1.7rem var(--dark-blue);
+    top: -4.3rem;
+    left: -11rem;
+  }
+  
+  .scissors-btn {
+    box-shadow: inset 0 0.74rem 0 var(--transparent-black), 0 0 0 1.7rem var(--light-yellow), 0 0.6rem 0 1.7rem var(--dark-yellow);
+    top: -4.3rem;
+    right: 0.8rem;
+  }
+  
+    /********* RESULTS ***********/
+  .results-section {
+    gap: 6rem;
+    padding: 16rem 0 0;
+  }
+    
+  .choice-btns-container {
+    right: -1rem;
+    gap: 8rem;
+  }
+    
+  .choice-block {
+    gap: 5.3rem;
+      
+    font-size: 2.11rem;
+    letter-spacing: 1.5px;
+  }
+    
+  .choice-block p, #result-msg {
+    transform: translateY(3rem);
+  }
+    
+  .choice-wrapper.winner::before {
+    width: 21rem;
+    height: 21rem;
+      
+    box-shadow: 0 0 0 3.3rem rgba(255, 255, 255, 0.03), 0 0 0 6.2rem rgba(255, 255, 255, 0.025);
+  }
+    
+  #result-msg {
+    font-size: 3.3rem;
+    letter-spacing: 0.5px;
+  }
+  
+  /******** WINNER CONTENT ********/
+  .winner-container {
+    gap: 2rem;
+  
+    margin: 20rem auto 0;
+  
+    transform: translateY(9rem);
+  }
+
+  #winner-msg {
+    font-size: 7rem;
+    letter-spacing: 0.8px;
+  }
+
+  #reset-btn {
+    border-radius: 0.9rem;
+  
+    font-size: 1.9rem;
+    letter-spacing: 2.4px;
+  
+    padding: 2.1rem 9.4rem;
+  }
+
+  #reset-btn:active {
+    transform: translateY(0.6rem) scale(0.97);
+  }
+  
+    /******** RULES ********/
+  .rules-container {
+    font-size: 4.5rem;
+  }
+    
+  #close-btn {
+    border-radius: 0.2rem;
+    width: 4rem;
+    height: 4rem;
+    padding: 0.6rem;
+  }
+    
+  #rules-btn {
+    bottom: 10rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1.3rem 4.5rem;
+      
+    font-size: 1.9rem;
+    letter-spacing: 3px;
+    border-width: 2.7px;
+    border-radius: 1rem;
+  }
+}
+
+@media screen and (min-width: 1014px) {
+  /********  HEADER ********/
+  #header {
+    max-width: 700px;
+    margin: 1.3rem auto;
+    padding: 1rem;
+    
+    border-width: 3px;
+    border-radius: 0.5rem;
+  }
+  
+  #game-title {
+    width: 7rem;
+  }
+  
+  .scores-container {
+    gap: 0.8rem;
+  }
+  
+  .score-card {
+    width: 4.5rem;
+    height: 4.5rem;
+    
+    border-radius: 0.2rem;
+    
+    font-size: 1.7rem;
+  }
+  
+  .score-card h2 {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+  
+  
+  /********* MAIN CONTENT ***********/
+  .options-container {
+    margin: 8rem auto 0;
+  }
+  
+  .btn {
+    width: 7rem;
+    height: 7rem;
+  }
+  
+  .btn svg {
+    width: 3.7rem;
+    height: 3.7rem;
+  }
+  
+  .rock-btn svg {
+    width: 3.3rem;
+    height: 3.3rem;
+  }
+  
+   #triangle {
+    top: 2rem;
+  
+    width: 14rem;
+    height: auto;
+  }
+  
+  #triangle>svg>path {
+    stroke-width: 23;
+  }
+  
+  .rock-btn {
+    box-shadow: inset 0 0.4rem 0 var(--transparent-black), 0 0 0 0.9rem var(--light-red), 0 0.3rem 0 0.95rem var(--dark-red);
+    top: 9.2rem;
+    left: 7rem;
+  }
+  
+  .paper-btn {
+    box-shadow: inset 0 0.4rem 0 var(--transparent-black), 0 0 0 0.9rem var(--light-blue), 0 0.3rem 0 0.95rem var(--dark-blue);
+    top: -1rem;
+    left: -6rem;
+  }
+  
+  .scissors-btn {
+    box-shadow: inset 0 0.4rem 0 var(--transparent-black), 0 0 0 0.9rem var(--light-yellow), 0 0.3rem 0 0.95rem var(--dark-yellow);
+    top: -1rem;
+    right: 0.8rem;
+  }
+
+  /********* RESULTS ***********/
+  .results-section {
+    gap: 3rem;
+    padding: 5rem 0 0;
+  }
+  
+  .choice-btns-container {
+    right: -.6rem;
+    gap: 7rem;
+  }
+  
+  .choice-block {
+    gap: 3rem;
+    
+    font-size: 1.1rem;
+    letter-spacing: 1.5px;
+  }
+  
+  .choice-block p, #result-msg {
+    transform: translateY(1.5rem);
+  }
+  
+  .choice-wrapper.winner::before {
+    width: 11rem;
+    height: 11rem;
+  
+    box-shadow: 0 0 0 1.8rem rgba(255, 255, 255, 0.03), 0 0 0 3.5rem rgba(255, 255, 255, 0.025);
+  }
+  
+  #result-msg {
+    font-size: 1.6rem;
+    letter-spacing: 0.5px;
+  }
+  
+  
+  /******** WINNER CONTENT ********/
+  .winner-container {
+    gap: 1.2rem;
+  
+    margin: 8rem auto 0;
+  
+    transform: translateY(7rem);
+  }
+
+  #winner-msg {
+    font-size: 3.4rem;
+    letter-spacing: 0.8px;
+  }
+
+  #reset-btn {
+    border-radius: 0.5rem;
+    
+    font-size: 0.95rem;
+    letter-spacing: 1.8px;
+    
+    padding: 1.1rem 4.8rem;
+  }
+
+  #reset-btn:active {
+    transform: translateY(0.2rem) scale(0.97);
+  }
+  
+  /******** RULES ********/
+  .rules-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    font-size: 1.4rem;
+    
+    gap: 1.8rem;
+    
+    width: 21%;
+    height: auto;
+    padding: 2.4rem 0;
+    
+    transform: translate(100vw, 100vh);
+  }
+  
+  .rules-container.show {
+    transform: translate(-50%, -50%);
+  }
+  
+  #rules {
+    width: 11vw;
+  }
+  
+    #close-btn {
+    position: absolute;
+    width: 2.3rem;
+    height: 2.3rem;
+    top: 0.7rem;
+    right: 0.7rem;
+    border-radius: 0.1rem;
+  }
+  
+  #rules-btn {
+    bottom: 1.5rem;
+    left: initial;
+    right: 0;
+    
+    transform: translateX(-50%);
+    padding: 0.72rem 2.5rem;
+    
+    font-size: 0.9rem;
+
+    letter-spacing: 3px;
+    border-width: 2px;
+    border-radius: 0.6rem;
+  }
+
+}
+
+@media screen and (min-width: 1400px) {
+    /******** HEADER ********/
+  #header {
+    margin: 1.5rem auto;
+
+    max-width: 1000px;
+    padding: 1.7rem;
+    
+    border-width: 4.5px;
+    border-radius: 0.7rem;
+  }
+  
+  #game-title {
+    width: 11rem;
+  }
+  
+  .scores-container {
+    gap: 1rem;
+  }
+  
+  .score-card {
+    width: 6.5rem;
+    height: 6.5rem;
+    
+    border-radius: 0.3rem;
+    
+    font-size: 3rem;
+  }
+  
+  .score-card h2 {
+    font-size: 1.2rem;
+    letter-spacing: 1.2px;
+  }
+  
+    /********* MAIN CONTENT ***********/
+  .options-container {
+    margin: 12rem auto 0;
+  }
+  
+  .btn {
+    width: 10rem;
+    height: 10rem;
+  }
+  
+  .btn svg {
+    width: 5.2rem;
+    height: 5.2rem;
+  }
+  
+  .rock-btn svg {
+    width: 4.7rem;
+    height: 4.7rem;
+  }
+  
+   #triangle {
+    top: 2rem;
+  
+    width: 20rem;
+    height: auto;
+
+   }
+  
+  #triangle>svg>path {
+    stroke-width: 24;
+  }
+  
+  .rock-btn {
+    box-shadow: inset 0 0.6rem 0 var(--transparent-black), 0 0 0 1.4rem var(--light-red), 0 0.4rem 0 1.5rem var(--dark-red);
+    top: 12rem;
+    left: 9.7rem;
+  }
+  
+  .paper-btn {
+    box-shadow: inset 0 0.6rem 0 var(--transparent-black), 0 0 0 1.4rem var(--light-blue), 0 0.4rem 0 1.5rem var(--dark-blue);
+    top: -3rem;
+    left: -9rem;
+  }
+  
+  .scissors-btn {
+    box-shadow: inset 0 0.6rem 0 var(--transparent-black), 0 0 0 1.4rem var(--light-yellow), 0 0.4rem 0 1.5rem var(--dark-yellow);
+    top: -3rem;
+    right: 0.8rem;
+  }
+
+    /********* RESULTS ***********/
+  .results-section {
+    gap: 5rem;
+    padding: 9rem 0 0;
+  }
+  
+  .choice-btns-container {
+    right: -1rem;
+    gap: 7rem;
+  }
+  
+  .choice-block {
+    gap: 4.5rem;
+  
+    font-size: 1.8rem;
+    letter-spacing: 1.5px;
+  }
+  
+  .choice-block p, #result-msg {
+    transform: translateY(2.5rem);
+  }
+  
+  .choice-wrapper.winner::before {
+    width: 16.5rem;
+    height: 16.5rem;
+  
+  box-shadow: 0 0 0 2.7rem rgba(255, 255, 255, 0.03), 0 0 0 5rem rgba(255, 255, 255, 0.025);
+  }
+  
+  #result-msg {
+    font-size: 2.6rem;
+    letter-spacing: 0.5px;
+  }
+  
+  /******** WINNER CONTENT ********/
+  .winner-container {
+    margin: 12rem auto 0;
+
+    gap: 1.5rem;
+  
+    transform: translateY(8rem);
+  }
+
+  #winner-msg {
+    font-size: 5.8rem;
+    letter-spacing: 0.8px;
+  }
+
+  #reset-btn {
+    border-radius: 0.7rem;
+  
+    font-size: 1.5rem;
+    letter-spacing: 2.2px;
+  
+    padding: 1.7rem 7.4rem;
+  }
+
+  #reset-btn:active {
+    transform: translateY(0.4rem) scale(0.97);
+  }
+  
+    /******** RULES ********/
+  .rules-container {
+    font-size: 2rem;
+    
+    gap: 3rem;
+    
+    width: 20%;
+    padding: 3rem 0;
+  }  
+  
+  #rules {
+    width: 10vw;
+    overflow: hidden;
+  }
+  
+  #close-btn {
+    width: 3rem;
+    height: 3rem;
+    top: 1rem;
+    right: 1rem;
+  }
+  
+  #rules-btn {
+    bottom: 2rem;
+    right: 0;
+
+    padding: 1.1rem 3.9rem;
+  
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    border-width: 2.7px;
+    border-radius: 0.9rem;
+  }
+}
