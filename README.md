@@ -33,4 +33,4 @@ This project is a redesigned version of my earlier freeCodeCamp project. I wante
 
 ## 🔗 Live Demo
 
-[Play Rock Paper Scissors](YOUR-LIVE-LINK)
+[Play Rock Paper Scissors](https://shaiksajida124.github.io/rock-paper-scissors-personal/)
